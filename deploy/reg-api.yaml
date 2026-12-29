@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: api
-        image: ghcr.io/bum333/cancer-reg-api:<40자리_커밋_해시>
+        image: ghcr.io/bum333/cancer-reg-api:복사한40자커밋해시
         env:
         - { name: MLFLOW_TRACKING_URI, value: "http://172.31.14.191:5000" }
         - { name: MODEL_URI, value: "models:/s20226706-cancer@champion" }
