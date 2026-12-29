@@ -1,3 +1,5 @@
+SHA=$(curl -sf https://api.github.com/repos/bum333/cancer-reg-api/commits/9b09ea4 | python3 -c "import sys,json; print(json.load(sys.stdin)['sha'])")
+cat << EOF
 # CD 실습용: Argo CD가 이 파일을 보고 서버(k3s)를 맞춘다. 교육용, 진단 사용 불가
 apiVersion: apps/v1
 kind: Deployment
@@ -13,7 +15,7 @@ spec:
     spec:
       containers:
       - name: api
-        image: ghcr.io/bum333/cancer-reg-api:복사한40자커밋해시
+        image: ghcr.io/bum333/cancer-reg-api:${SHA}
         env:
         - { name: MLFLOW_TRACKING_URI, value: "http://172.31.14.191:5000" }
         - { name: MODEL_URI, value: "models:/s20226706-cancer@champion" }
@@ -35,3 +37,4 @@ spec:
   selector: { app: reg-api }
   ports:
   - { port: 8000, targetPort: 8000, nodePort: 30081 }
+EOF
